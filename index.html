@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCast | Premium Weather</title>
+    
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for elegant minimalist icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-mesh">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <main class="dashboard">
+        
+        <!-- Left Sidebar / Current Weather -->
+        <aside class="sidebar glass-panel">
+            <div class="search-container">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" id="city-search" placeholder="Search for cities..." autocomplete="off">
+                <button id="location-btn" aria-label="Use current location" title="Use Current Location">
+                    <i class="ph ph-crosshair"></i>
+                </button>
+                <div id="search-suggestions" class="search-suggestions glass-panel hidden">
+                    <!-- Suggestions will populate here -->
+                </div>
+            </div>
+
+            <div class="current-weather">
+                <div class="weather-icon-container">
+                    <img id="current-icon" src="" alt="Weather Icon" class="main-icon hidden">
+                    <div id="loading-spinner" class="spinner"></div>
+                </div>
+                
+                <h1 class="temperature" id="current-temp">--°</h1>
+                
+                <div class="condition">
+                    <span id="current-condition">Loading...</span>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="location-date">
+                    <div class="info-row">
+                        <i class="ph-fill ph-map-pin"></i>
+                        <span id="current-location">Locating...</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="ph-fill ph-calendar-blank"></i>
+                        <span id="current-date">--</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <section class="main-content">
+            
+            <header class="header">
+                <h2 class="greeting" id="greeting">Good Day</h2>
+                <div class="unit-toggle glass-panel">
+                    <button id="celsius-btn" class="active">°C</button>
+                    <button id="fahrenheit-btn">°F</button>
+                </div>
+            </header>
+
+            <!-- Today's Highlights -->
+            <div class="highlights-section">
+                <h3 class="section-title">Today's Highlights</h3>
+                <div class="highlights-grid">
+                    
+                    <div class="highlight-card top-highlight glass-panel">
+                        <div class="card-header">
+                            <span>Air Quality Index</span>
+                        </div>
+                        <div class="card-body aqi-body">
+                            <i class="ph-fill ph-leaf aqi-icon"></i>
+                            <div class="aqi-value-container">
+                                <span class="highlight-value" id="current-aqi">--</span>
+                                <span class="highlight-unit" id="aqi-status">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card top-highlight glass-panel">
+                        <div class="card-header">
+                            <span>Sunrise & Sunset</span>
+                        </div>
+                        <div class="card-body sun-times">
+                            <div class="sun-row">
+                                <i class="ph-fill ph-sun"></i>
+                                <div>
+                                    <span class="sun-label">Sunrise</span>
+                                    <span class="sun-time" id="sunrise-time">--:-- AM</span>
+                                </div>
+                            </div>
+                            <div class="sun-row">
+                                <i class="ph-fill ph-moon"></i>
+                                <div>
+                                    <span class="sun-label">Sunset</span>
+                                    <span class="sun-time" id="sunset-time">--:-- PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card bottom-highlight glass-panel">
+                        <div class="card-header">
+                            <span>Humidity</span>
+                        </div>
+                        <div class="card-body center-content">
+                            <div>
+                                <span class="highlight-value" id="current-humidity">--</span>
+                                <span class="highlight-unit">%</span>
+                            </div>
+                            <div class="status-text" id="humidity-status">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card bottom-highlight glass-panel">
+                        <div class="card-header">
+                            <span>Wind</span>
+                        </div>
+                        <div class="card-body center-content flex-row">
+                            <i class="ph-fill ph-wind wind-icon" id="wind-dir-icon"></i>
+                            <div>
+                                <span class="highlight-value" id="current-wind">--</span>
+                                <span class="highlight-unit" id="wind-unit">km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-card bottom-highlight glass-panel">
+                        <div class="card-header">
+                            <span>Visibility</span>
+                        </div>
+                        <div class="card-body center-content">
+                            <div>
+                                <span class="highlight-value" id="current-visibility">--</span>
+                                <span class="highlight-unit" id="vis-unit">km</span>
+                            </div>
+                            <div class="status-text" id="visibility-status">--</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card bottom-highlight glass-panel">
+                        <div class="card-header">
+                            <span>Feels Like</span>
+                        </div>
+                        <div class="card-body center-content">
+                            <div>
+                                <span class="highlight-value" id="current-feels-like">--</span>
+                                <span class="highlight-unit">°</span>
+                            </div>
+                            <div class="status-text">Feels accurate</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 5-Day Forecast -->
+            <div class="forecast-section">
+                <h3 class="section-title">5-Day Forecast</h3>
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Forecast cards will be injected here via JS -->
+                     <div class="forecast-placeholder">Loading forecast...</div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Error Toast Notification -->
+    <div id="toast" class="toast glass-panel hidden">
+        <i class="ph-fill ph-warning-circle toast-icon"></i>
+        <span id="toast-message">An error occurred.</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
